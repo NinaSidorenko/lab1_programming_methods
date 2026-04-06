@@ -54,14 +54,14 @@ class Abiturient
             return *this;
         }
         
-        std::string get_fio() {return fio;}
-        std::string get_faculty() {return faculty;}
-        std::string get_specialization() {return specialization;}
-        unsigned int get_point_sum() {return point_sum;}
+        std::string& get_fio() {return fio;} const
+        std::string& get_faculty() {return faculty;} const
+        std::string& get_specialization() {return specialization;} const
+        unsigned int get_point_sum() {return point_sum;} const
 
-        void set_fio(std::string new_fio) {fio = new_fio;}
-        void set_faculty(std::string new_faculty) {faculty = new_faculty;}
-        void set_specialization(std::string new_specialization) {specialization = new_specialization;}
+        void set_fio(const std::string& new_fio) {fio = new_fio;}
+        void set_faculty(const std::string& new_faculty) {faculty = new_faculty;}
+        void set_specialization(const std::string& new_specialization) {specialization = new_specialization;}
         void set_point_sum(unsigned int new_point_sum) {point_sum = new_point_sum;}
 
         bool operator < (const Abiturient &other)
@@ -191,33 +191,39 @@ class Abiturient
 
     };
 
-    std::ifstream& operator >> (std::ifstream& is, Abiturient obj)
+    std::ifstream& operator >> (std::ifstream& is, Abiturient& obj)
     {
         std::string fio;
         std::string faculty;
         std::string specialization;
         std::string point_sum;
+        if (is.is_open())
+        {
+            
+            while (std::isspace(is.peek())) 
+            is.get();
 
-        std::getline(is, fio, ';');
-        std::getline(is, faculty, ';');
-        std::getline(is, specialization, ';');
-        std::getline(is, point_sum, '\n');
-
-        obj.set_fio(fio);
-        obj.set_faculty(faculty);
-        obj.set_specialization(specialization);
-        obj.set_point_sum(std::stoul(point_sum));
+            std::getline(is, fio, ';');
+            std::getline(is, faculty, ';');
+            std::getline(is, specialization, ';');
+            std::getline(is, point_sum, '\n');
+            
+            obj.set_fio(fio);
+            obj.set_faculty(faculty);
+            obj.set_specialization(specialization);
+            obj.set_point_sum(std::stoul(point_sum));
+        }
 
         return is;
     }
 
-    std::ostream& operator << (std::ostream& os, Abiturient obj)
+    std::ostream& operator << (std::ostream& os, Abiturient& obj)
     {
 
-        os << obj.get_fio();
-        os << obj.get_faculty();
-        os << obj.get_specialization();
-        os << obj.get_point_sum();
+        os << obj.get_fio() << " ";
+        os << obj.get_faculty() << " ";
+        os << obj.get_specialization()<< " ";
+        os << obj.get_point_sum() << std::endl;
 
         return os;
     }
@@ -281,11 +287,11 @@ void heapSort(Abiturient a[], long size)
 void merge(Abiturient a[], long low, long mid, long high)
 {
 	Abiturient *b = new Abiturient[high+1-low];
-	long h,i,j,k;
-	h=low;
-	i=0;
-	j=mid+1;
-	while((h <= mid)&&(j <= high))
+	long h, i, j, k;
+	h = low;
+	i = 0;
+	j = mid + 1;
+	while((h <= mid) && (j <= high))
 	{
 		if(a[h] <= a[j])
 		{
@@ -315,20 +321,20 @@ void merge(Abiturient a[], long low, long mid, long high)
 			i++;
 		}
 	}
-	for(k = 0; k <=high-low; k++) 
+	for(k = 0; k <= high-low; k++) 
 	{
-		a[k+low] = b[k];
+		a[k + low] = b[k];
 	}
 	delete[] b;
 }
-void merge_sort(Abiturient a[], long low, long high)		
+void mergeSort(Abiturient a[], long low, long high)		
 {
 	long mid;
 	if(low < high)
 	{
-		mid = (low+high)/2;
-		merge_sort(a, low, mid);
-		merge_sort(a, mid+1, high);
+		mid = (low + high) / 2;
+		mergeSort(a, low, mid);
+		mergeSort(a, mid + 1, high);
 		merge(a, low, mid, high);
 	}
 }
