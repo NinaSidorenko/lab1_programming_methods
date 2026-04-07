@@ -36,11 +36,7 @@ class Abiturient
         {}
 
         ~Abiturient ()
-        {
-            fio.~basic_string();
-            faculty.~basic_string();
-            specialization.~basic_string();
-        }
+        {}
 
         Abiturient& operator = (const Abiturient &other)
         {
@@ -64,7 +60,7 @@ class Abiturient
         void set_specialization(const std::string& new_specialization) {specialization = new_specialization;}
         void set_point_sum(unsigned int new_point_sum) {point_sum = new_point_sum;}
 
-        bool operator < (const Abiturient &other)
+        bool operator < (const Abiturient &other) const
         {
             if (this->point_sum > other.point_sum)
                 return true;
@@ -95,7 +91,7 @@ class Abiturient
             }    
         }
 
-        bool operator > (const Abiturient &other)
+        bool operator > (const Abiturient &other) const
         {
             if (this->point_sum < other.point_sum)
                 return true;
@@ -126,7 +122,7 @@ class Abiturient
             }
         }
 
-        bool operator <= (const Abiturient &other)
+        bool operator <= (const Abiturient &other) const
         {
             if (this->point_sum > other.point_sum)
                 return true;
@@ -157,7 +153,7 @@ class Abiturient
             }    
         }
 
-        bool operator >= (const Abiturient &other)
+        bool operator >= (const Abiturient &other) const
         {
             if (this->point_sum < other.point_sum)
                 return true;
@@ -199,10 +195,6 @@ class Abiturient
         std::string point_sum;
         if (is.is_open())
         {
-            
-            while (std::isspace(is.peek())) 
-            is.get();
-
             std::getline(is, fio, ';');
             std::getline(is, faculty, ';');
             std::getline(is, specialization, ';');
